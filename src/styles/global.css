@@ -78,9 +78,8 @@ a:hover {
 .prose img {
   max-width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
   display: block;
+  margin-inline: auto;
   border-radius: var(--radius-md);
   margin-block: var(--space-l);
   border: 1px solid var(--color-border);
