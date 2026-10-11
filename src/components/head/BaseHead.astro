@@ -36,7 +36,10 @@ const {
   bingSiteVerification,
 } = Astro.props;
 
-const googleVerification = googleSiteVerification || import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const googleVerification =
+  googleSiteVerification ||
+  import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  "jnSzaPGkP0QmnSe-0cvWOh6OhHge6xCDtA4sBCIJXls";
 const bingVerification = bingSiteVerification || import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 
 const siteOrigin = Astro.site ? Astro.site.origin : "https://karim-bhalwani.github.io";
