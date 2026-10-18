@@ -56,6 +56,55 @@ const topics = await getCollection("topics");
       <MiniGraph />
     </section>
 
+    <!-- Featured Posts (only renders when posts have featured: true) -->
+    {featuredPosts.length > 0 && (
+      <section class="section stack stack-s">
+        <div class="section-head">
+          <h2>Featured</h2>
+          <a href="/writing/" class="section-head__more">All writing →</a>
+        </div>
+        <div class="featured-grid">
+          {featuredPosts.map((post) => (
+            <a href={`/writing/${post.id}/`} class="featured-card">
+              <div class="featured-card__meta cluster" style="--cluster-gap: var(--space-xs)">
+                <span class="kicker">{Array.isArray(post.data.categories) ? post.data.categories[0] : post.data.categories || "AI Systems"}</span>
+                <time datetime={new Date(post.data.date).toISOString()} class="muted" style="font-size: var(--step--1)">
+                  {new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" }).format(new Date(post.data.date))}
+                  {post.data.reading_time ? ` · ${post.data.reading_time} min read` : ""}
+                </time>
+              </div>
+              <h3 class="featured-card__title">{post.data.title}</h3>
+              {post.data.excerpt && <p class="featured-card__excerpt">{post.data.excerpt}</p>}
+              <span class="featured-card__cta">Read post →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Recent Writing -->
+    <section class="section stack stack-s">
+      <div class="section-head">
+        <h2>Recent Posts</h2>
+        <a href="/writing/" class="section-head__more">Complete Archive ({sortedPosts.length}) →</a>
+      </div>
+      <div class="stack stack-m">
+        {
+          recentPosts.map((post) => (
+            <PostCard
+              title={post.data.title}
+              slug={post.id}
+              date={post.data.date}
+              reading_time={post.data.reading_time}
+              excerpt={post.data.excerpt}
+              tags={post.data.tags}
+              categories={post.data.categories}
+            />
+          ))
+        }
+      </div>
+    </section>
+
     <!-- Featured Research (renders whenever research papers are published) -->
     {sortedResearch.length > 0 && (
       <section class="section stack stack-s">
@@ -81,32 +130,6 @@ const topics = await getCollection("topics");
               />
             );
           })}
-        </div>
-      </section>
-    )}
-
-    <!-- Featured Posts (only renders when posts have featured: true) -->
-    {featuredPosts.length > 0 && (
-      <section class="section stack stack-s">
-        <div class="section-head">
-          <h2>Featured</h2>
-          <a href="/writing/" class="section-head__more">All writing →</a>
-        </div>
-        <div class="featured-grid">
-          {featuredPosts.map((post) => (
-            <a href={`/writing/${post.id}/`} class="featured-card">
-              <div class="featured-card__meta cluster" style="--cluster-gap: var(--space-xs)">
-                <span class="kicker">{Array.isArray(post.data.categories) ? post.data.categories[0] : post.data.categories || "AI Systems"}</span>
-                <time datetime={new Date(post.data.date).toISOString()} class="muted" style="font-size: var(--step--1)">
-                  {new Intl.DateTimeFormat("en-US", { year: "numeric", month: "short", day: "numeric" }).format(new Date(post.data.date))}
-                  {post.data.reading_time ? ` · ${post.data.reading_time} min read` : ""}
-                </time>
-              </div>
-              <h3 class="featured-card__title">{post.data.title}</h3>
-              {post.data.excerpt && <p class="featured-card__excerpt">{post.data.excerpt}</p>}
-              <span class="featured-card__cta">Read post →</span>
-            </a>
-          ))}
         </div>
       </section>
     )}
@@ -140,29 +163,6 @@ const topics = await getCollection("topics");
               </div>
             );
           })
-        }
-      </div>
-    </section>
-
-    <!-- Recent Writing -->
-    <section class="section stack stack-s">
-      <div class="section-head">
-        <h2>Recent Posts</h2>
-        <a href="/writing/" class="section-head__more">Complete Archive ({sortedPosts.length}) →</a>
-      </div>
-      <div class="stack stack-m">
-        {
-          recentPosts.map((post) => (
-            <PostCard
-              title={post.data.title}
-              slug={post.id}
-              date={post.data.date}
-              reading_time={post.data.reading_time}
-              excerpt={post.data.excerpt}
-              tags={post.data.tags}
-              categories={post.data.categories}
-            />
-          ))
         }
       </div>
     </section>
