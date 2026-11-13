@@ -13,6 +13,7 @@ const redirectedPaths = [
   "/research/2026-02-07-beyond-million-token-window",
 ];
 
+/** @returns {import("astro").AstroIntegration} */
 function sitemapXmlPlugin() {
   return {
     name: "sitemap-xml-plugin",
